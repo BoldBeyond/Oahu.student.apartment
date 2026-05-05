@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oahu Student Housing Platform</title>
+    <meta name="description" content="Study in Hawaii. Feel at home. On Oʻahu. Peace of mind for both themselves and the people waiting back home.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- React & ReactDOM -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    
+    <!-- Babel for in-browser JSX transpilation -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+:root {
+  --color-blue-dark: #002D62;
+  --color-blue-mid: #0A5C96;
+  --color-blue-light: #4A90E2;
+  --color-green: #2ecc71;
+  --color-green-dark: #27ae60;
+  --color-white: #ffffff;
+  --color-white-transparent: rgba(255, 255, 255, 0.85);
+  
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  
+  --font-primary: 'Outfit', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-primary);
+  background: linear-gradient(135deg, var(--color-blue-dark) 0%, var(--color-blue-mid) 50%, var(--color-blue-light) 100%);
+  background-attachment: fixed;
+  color: var(--color-white);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.top-banner {
+  width: 100%;
+  height: 400px;
+  background-image: url('assets/oahu_banner_clean.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  position: relative;
+  z-index: 10;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-green);
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+p.subtitle, .under-headline {
+  color: var(--color-white);
+  font-size: 1.25rem;
+  font-weight: 300;
+  margin-bottom: 2rem;
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 16px;
+  padding: 2rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-panel:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.45);
+}
+
+/* Layout */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+section {
+  padding: 6rem 0;
+}
+
+/* Hero Section */
+.hero {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+
+.hero h1 {
+  font-size: 4rem;
+  line-height: 1.2;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+}
+
+.hero .under-headline {
+  font-size: 1.5rem;
+  max-width: 800px;
+  margin: 1rem auto 3rem;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+}
+
+/* Services Grid */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.service-icon {
+  background: var(--color-green);
+  color: var(--color-blue-dark);
+  padding: 1rem;
+  border-radius: 50%;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+}
+
+.service-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.service-card p {
+  color: var(--color-white-transparent);
+}
+
+/* Gallery Style (Palm Tree Polaroid) */
+.palm-tree-gallery {
+  background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1542247161-8ebfbce3460f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80'); /* Realistic Palm Tree BG */
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  padding: 5rem 2rem;
+  border-radius: 16px;
+  box-shadow: inset 0 0 50px rgba(0,0,0,0.8);
+  margin-top: 3rem;
+}
+
+.gallery-group {
+  margin-bottom: 4rem;
+}
+
+.gallery-group h3 {
+  color: var(--color-white);
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  border-bottom: 2px solid var(--color-green);
+  display: inline-block;
+  padding-bottom: 0.5rem;
+}
+
+.polaroid-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: center;
+}
+
+.polaroid {
+  background: #fff;
+  padding: 15px 15px 45px 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+  position: relative;
+  transform-origin: top center;
+  animation: blowInWind 5s infinite alternate ease-in-out;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.polaroid:nth-child(even) {
+  animation-duration: 6s;
+  animation-delay: 1s;
+}
+
+.polaroid:nth-child(3n) {
+  animation-duration: 4.5s;
+  animation-delay: 2s;
+}
+
+.polaroid:hover {
+  animation-play-state: paused;
+  transform: scale(1.1) rotate(0deg) !important;
+  z-index: 10;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.8);
+}
+
+/* Simulate string/rope */
+.polaroid::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  width: 2px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.6);
+  transform: translateX(-50%);
+}
+
+.polaroid::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  background: #d35400; /* Pin color */
+  border-radius: 50%;
+  transform: translateX(-50%);
+  box-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+@keyframes blowInWind {
+  0% { transform: rotate(-4deg) translateY(0); }
+  50% { transform: rotate(2deg) translateY(-2px); }
+  100% { transform: rotate(6deg) translateY(-8px); }
+}
+
+.polaroid img {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  border: 1px solid #ddd;
+}
+
+.polaroid-caption {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-family: 'Outfit', sans-serif;
+  color: #333;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+/* Forms */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--color-green);
+  font-weight: 600;
+}
+
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%;
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--color-white);
+  font-family: var(--font-primary);
+  font-size: 1rem;
+  outline: none;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.form-group input:focus, .form-group select:focus {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: var(--color-green);
+}
+
+/* Button */
+.btn {
+  display: inline-block;
+  background: var(--color-green);
+  color: var(--color-blue-dark);
+  padding: 1rem 2.5rem;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);
+}
+
+.btn:hover {
+  background: var(--color-green-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(46, 204, 113, 0.6);
+}
+
+.btn-full {
+  width: 100%;
+  text-align: center;
+}
+
+/* Two column layout */
+.split-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .split-layout {
+    grid-template-columns: 1fr;
+  }
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 3rem 0;
+  background: rgba(0,0,0,0.3);
+  margin-top: 4rem;
+}
+
+footer p {
+  color: var(--color-white-transparent);
+}
+
+.highlight-box {
+  background: rgba(46, 204, 113, 0.1);
+  border-left: 4px solid var(--color-green);
+  padding: 1.5rem;
+  border-radius: 0 8px 8px 0;
+  margin: 2rem 0;
+}
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <!-- Application Script -->
+    <script type="text/babel">
+const { useState, useEffect } = React;
+
+// ---- Components ---- //
+
+const Navigation = () => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <div style={{ position: 'fixed', top: '20px', right: '20px', zIndex: 1000 }}>
+      <button 
+        onClick={() => setIsOpen(!isOpen)}
+        style={{
+          background: 'var(--glass-bg)',
+          backdropFilter: 'blur(10px)',
+          border: '1px solid var(--glass-border)',
+          color: 'var(--color-green)',
+          padding: '10px 15px',
+          borderRadius: '8px',
+          cursor: 'pointer',
+          fontSize: '24px'
+        }}
+      >
+        <i className={isOpen ? "fa-solid fa-xmark" : "fa-solid fa-bars"}></i>
+      </button>
+
+      {isOpen && (
+        <div style={{
+          position: 'absolute',
+          top: '60px',
+          right: '0',
+          background: 'rgba(0, 45, 98, 0.95)',
+          backdropFilter: 'blur(10px)',
+          border: '1px solid var(--glass-border)',
+          borderRadius: '16px',
+          padding: '1.5rem',
+          minWidth: '250px',
+          boxShadow: '0 10px 30px rgba(0,0,0,0.5)',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '1rem'
+        }}>
+          <a href="#gallery" onClick={() => setIsOpen(false)} style={{ color: 'var(--color-white)', textDecoration: 'none', fontSize: '1.2rem', fontWeight: 600, borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '0.5rem' }}>Photogallery</a>
+          <a href="#apply" onClick={() => setIsOpen(false)} style={{ color: 'var(--color-white)', textDecoration: 'none', fontSize: '1.2rem', fontWeight: 600 }}>Fitting room</a>
+        </div>
+      )}
+    </div>
+  );
+};
+
+const Hero = () => {
+  return (
+    <div>
+      <div className="top-banner"></div>
+      <section className="hero">
+        <div className="container">
+          <div style={{ position: 'relative', display: 'inline-block' }}>
+            <h1 style={{ color: 'var(--color-green)' }}>Study in Hawaii.</h1>
+            <img 
+              src="assets/umbrella.png" 
+              alt="Bold beyond umbrella" 
+              style={{
+                position: 'absolute',
+                top: '-70px',
+                right: '-120px',
+                height: '140px',
+                transform: 'rotate(15deg)',
+                mixBlendMode: 'multiply',
+                pointerEvents: 'none'
+              }} 
+            />
+          </div>
+          <p className="under-headline">
+            Feel at home. On Oʻahu. Peace of mind for both themselves and the people waiting back home.
+          </p>
+          <p className="under-headline" style={{ fontWeight: 400, marginTop: '2rem' }}>
+            Honolulu skyline, palm trees, warm evenings, and a place that feels calmer from day one.
+          </p>
+          <div style={{ marginTop: '3rem' }}>
+            <a href="#apply" className="btn">View Available Rooms</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+const Services = () => {
+  const services = [
+    {
+      icon: <i className="fa-solid fa-plane" style={{ fontSize: '32px' }}></i>,
+      title: "Flight Arrangements",
+      desc: "Booking your flight here and back to your home country seamlessly."
+    },
+    {
+      icon: <i className="fa-solid fa-mug-hot" style={{ fontSize: '32px' }}></i>,
+      title: "Airport Pickup & Refreshments",
+      desc: "Arrangement of picking you up from the airport. Free refreshments right in your seat and to bring to your room so you don’t have to go dehydrated shopping for groceries after landing. Appropriate to find the destination more effectively."
+    },
+    {
+      icon: <i className="fa-solid fa-car" style={{ fontSize: '32px' }}></i>,
+      title: "Heavy Luggage Drop-off",
+      desc: "Arrangement of picking you up from the airport and driving you back to the airport. Appropriate if the weight is more than when arriving."
+    },
+    {
+      icon: <i className="fa-solid fa-car-side" style={{ fontSize: '32px' }}></i>,
+      title: "Vehicle Rentals",
+      desc: "Our vehicles listed for renting while on Oahu. (May be charged if big maintenance is needed after use)"
+    },
+    {
+      icon: <i className="fa-solid fa-campground" style={{ fontSize: '32px' }}></i>,
+      title: "Camping & Beach Safety",
+      desc: "Arrangement needed for a camping trip solo or with fellow students. For driving out our vehicles have dash cams. But for having a safe evening on the beach it may be different. That’s why we offer an option of driving you to and getting you from the beach. Good thing here is if you would by any chance have lost your house keys while swimming or being active on the beach."
+    },
+    {
+      icon: <i className="fa-solid fa-location-dot" style={{ fontSize: '32px' }}></i>,
+      title: "Safe Rides Home",
+      desc: "Drive home from party or further away on the island. Safe move for anybody in a new unfamiliar place."
+    },
+    {
+      icon: <i className="fa-solid fa-umbrella-beach" style={{ fontSize: '32px' }}></i>,
+      title: "Beach Gear",
+      desc: "Tent, beach chairs, umbrellas and or windshield protection for the beach."
+    },
+    {
+      icon: <i className="fa-solid fa-camera" style={{ fontSize: '32px' }}></i>,
+      title: "Drone Photoshoots",
+      desc: "Drone photoshoots under fine wind conditions."
+    }
+  ];
+
+  return (
+    <section id="services" className="container">
+      <h2 style={{ textAlign: 'center', fontSize: '3rem' }}>Student Exclusives</h2>
+      <p style={{ textAlign: 'center', marginBottom: '4rem' }} className="under-headline">Services that make us original and unique.</p>
+      
+      <div className="services-grid">
+        {services.map((s, idx) => (
+          <div key={idx} className="glass-panel service-card">
+            <div className="service-icon">{s.icon}</div>
+            <h3>{s.title}</h3>
+            <p>{s.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="glass-panel highlight-box" style={{ marginTop: '4rem', display: 'flex', alignItems: 'center', gap: '2rem' }}>
+        <div style={{ background: 'var(--color-green)', borderRadius: '50%', padding: '1rem', color: 'var(--color-blue-dark)', display: 'flex', alignItems: 'center', justifyContent: 'center', width: '80px', height: '80px', flexShrink: 0 }}>
+          <i className="fa-solid fa-cake-candles" style={{ fontSize: '40px' }}></i>
+        </div>
+        <div>
+          <h3 style={{ color: 'var(--color-green)' }}>Birthday party shoutout.</h3>
+          <p style={{ fontSize: '1.2rem' }}>
+            Don’t have the time or energy to mention your birthday is around the corner. Then we free of charge buy a cake so don’t miss our shoutout.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const Gallery = () => {
+  const categories = [
+    {
+      title: "Bathroom",
+      images: [
+        { src: "assets/media__1777928273997.jpg", caption: "Clean Space" }
+      ]
+    },
+    {
+      title: "Kitchen",
+      images: [
+        { src: "assets/media__1777928274010.jpg", caption: "Kitchen Views" }
+      ]
+    },
+    {
+      title: "Hall",
+      images: [
+        { src: "assets/media__1777928274025.jpg", caption: "Open Layout" }
+      ]
+    },
+    {
+      title: "Outside View",
+      images: [
+        { src: "assets/media__1777928274036.jpg", caption: "Honolulu Night" },
+        { src: "assets/media__1777928274040.jpg", caption: "City Lights" }
+      ]
+    }
+  ];
+
+  return (
+    <section id="gallery" className="container">
+      <h2 style={{ textAlign: 'center', fontSize: '3rem' }}>The Honolulu Lifestyle</h2>
+      <p style={{ textAlign: 'center' }} className="under-headline">Your future home blowing in the tropical breeze.</p>
+      
+      <div className="palm-tree-gallery">
+        {categories.map((cat, idx) => (
+          <div key={idx} className="gallery-group">
+            <h3 style={{ width: '100%', textAlign: 'center' }}>{cat.title}</h3>
+            <div className="polaroid-container">
+              {cat.images.map((img, i) => (
+                <div key={i} className="polaroid">
+                  <img src={img.src} alt={img.caption} loading="lazy" />
+                  <div className="polaroid-caption">{img.caption}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+};
+
+const BookingSystem = () => {
+  const [selectedMonth, setSelectedMonth] = useState("August");
+  const months = ["June", "July", "August", "September", "October"];
+  const rooms = [
+    { id: "A1", type: "Single Student Room", status: "Available" },
+    { id: "A2", type: "Shared Student Room", status: "Available" },
+    { id: "B1", type: "Single Student Room", status: "Booked" },
+    { id: "B2", type: "Studio Apartment", status: "Available" }
+  ];
+
+  return (
+    <div className="glass-panel" style={{ height: '100%' }}>
+      <h3><i className="fa-solid fa-calendar-days" style={{ verticalAlign: 'middle', marginRight: '10px', fontSize: '24px' }}></i> Availability & Booking</h3>
+      <p style={{ marginBottom: '2rem' }}>Check when rooms are free for students.</p>
+      
+      <div className="form-group">
+        <label>Select Month</label>
+        <select value={selectedMonth} onChange={(e) => setSelectedMonth(e.target.value)}>
+          {months.map(m => <option key={m} value={m}>{m}</option>)}
+        </select>
+      </div>
+
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+        {rooms.map(room => (
+          <div key={room.id} style={{ 
+            display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+            padding: '1rem', background: 'rgba(255,255,255,0.05)', borderRadius: '8px',
+            borderLeft: room.status === 'Available' ? '4px solid var(--color-green)' : '4px solid #e74c3c'
+          }}>
+            <div>
+              <strong>Room {room.id}</strong>
+              <div style={{ fontSize: '0.9rem', color: 'rgba(255,255,255,0.7)' }}>{room.type}</div>
+            </div>
+            <span style={{ 
+              background: room.status === 'Available' ? 'rgba(46,204,113,0.2)' : 'rgba(231,76,60,0.2)',
+              color: room.status === 'Available' ? 'var(--color-green)' : '#e74c3c',
+              padding: '0.3rem 0.8rem', borderRadius: '20px', fontSize: '0.9rem'
+            }}>
+              {room.status}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+const PaymentSystem = () => {
+  return (
+    <div className="glass-panel" style={{ height: '100%' }}>
+      <h3><i className="fa-solid fa-credit-card" style={{ verticalAlign: 'middle', marginRight: '10px', fontSize: '24px' }}></i> Pricing & Payment</h3>
+      <p style={{ marginBottom: '2rem' }}>Secure your room easily and safely.</p>
+
+      <div style={{ 
+        background: 'rgba(255,255,255,0.05)', padding: '1.5rem', borderRadius: '8px', marginBottom: '2rem'
+      }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1rem', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '0.5rem' }}>
+          <span>Single Room (Monthly)</span>
+          <strong>$1,200</strong>
+        </div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1rem', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '0.5rem' }}>
+          <span>Shared Room (Monthly)</span>
+          <strong>$850</strong>
+        </div>
+        <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+          <span>Studio (Monthly)</span>
+          <strong>$1,600</strong>
+        </div>
+      </div>
+
+      <div className="form-group">
+        <label>Payment Method</label>
+        <select>
+          <option>Credit/Debit Card</option>
+          <option>Bank Transfer (International)</option>
+          <option>PayPal</option>
+        </select>
+      </div>
+
+      <div style={{ textAlign: 'center', marginTop: '2rem' }}>
+        <button className="btn btn-full" style={{ background: 'var(--color-white)', color: 'var(--color-blue-dark)' }}>Proceed to Secure Payment</button>
+      </div>
+    </div>
+  );
+};
+
+const ApplicationForm = () => {
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSubmitted(true);
+  };
+
+  return (
+    <section id="apply" className="container" style={{ paddingBottom: '2rem' }}>
+      <h2 style={{ textAlign: 'center', fontSize: '3rem' }}>Reserve Your Spot</h2>
+      <p style={{ textAlign: 'center', marginBottom: '4rem' }} className="under-headline">Start your Oahu student life today.</p>
+
+      {submitted ? (
+        <div className="glass-panel" style={{ textAlign: 'center', padding: '4rem 2rem' }}>
+          <i className="fa-solid fa-circle-check" style={{ fontSize: '64px', color: 'var(--color-green)', margin: '0 auto 2rem', display: 'block' }}></i>
+          <h3>Application Received!</h3>
+          <p>We've received your interest. We are not the analog host that you can’t get a hold of so no worries. We will be in touch shortly!</p>
+        </div>
+      ) : (
+        <div className="split-layout">
+          <div className="glass-panel">
+            <h3>Student Application Form</h3>
+            <p style={{ marginBottom: '2rem' }}>Confirm your interest and tell us about your stay.</p>
+            <form onSubmit={handleSubmit}>
+              <div className="form-group">
+                <label>Full Name</label>
+                <input type="text" required placeholder="John Doe" />
+              </div>
+              <div className="form-group">
+                <label>Country of Origin</label>
+                <input type="text" required placeholder="Sweden" />
+              </div>
+              <div className="split-layout" style={{ gap: '1rem', gridTemplateColumns: '1fr 1fr' }}>
+                <div className="form-group">
+                  <label>Date of Stay (Arrival)</label>
+                  <input type="date" required />
+                </div>
+                <div className="form-group">
+                  <label>Date of Stay (Departure)</label>
+                  <input type="date" required />
+                </div>
+              </div>
+              <div className="split-layout" style={{ gap: '1rem', gridTemplateColumns: '1fr 1fr' }}>
+                <div className="form-group">
+                  <label>How many students?</label>
+                  <input type="number" min="1" required placeholder="1" />
+                </div>
+                <div className="form-group">
+                  <label>Rooms needed</label>
+                  <input type="number" min="1" required placeholder="1" />
+                </div>
+              </div>
+              <button type="submit" className="btn btn-full">Apply Now</button>
+            </form>
+          </div>
+          
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+            <BookingSystem />
+          </div>
+        </div>
+      )}
+    </section>
+  );
+};
+
+const Contact = () => {
+  return (
+    <section id="contact" className="container" style={{ paddingBottom: '4rem' }}>
+      <div style={{ 
+        width: '100%', 
+        height: '250px', 
+        backgroundImage: 'url("assets/bottle_border.png")', 
+        backgroundSize: 'cover', 
+        backgroundPosition: 'center', 
+        borderRadius: '16px', 
+        marginBottom: '2rem', 
+        boxShadow: '0 10px 30px rgba(0,0,0,0.5)' 
+      }}></div>
+
+      <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
+        <div className="glass-panel" style={{ display: 'inline-flex', alignItems: 'center', gap: '1rem', padding: '1rem 2rem' }}>
+          <i className="fa-solid fa-phone" style={{ color: 'var(--color-green)', fontSize: '24px' }}></i>
+          <p style={{ margin: 0, fontWeight: 600, fontSize: '1.1rem' }}>We are not the analog host that you can’t get a hold of so no worries.</p>
+        </div>
+      </div>
+      
+      <h2 style={{ textAlign: 'center', fontSize: '3rem' }}>Your Host</h2>
+      <p style={{ textAlign: 'center', marginBottom: '3rem' }} className="under-headline">Reach out to me anytime.</p>
+      
+      <div className="glass-panel" style={{ maxWidth: '600px', margin: '0 auto', textAlign: 'center' }}>
+        <div style={{ width: '100px', height: '100px', borderRadius: '50%', background: 'var(--color-green)', color: 'var(--color-blue-dark)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.8rem', fontWeight: '800', border: '3px solid var(--color-green)', margin: '0 auto 1.5rem auto', fontFamily: 'var(--font-primary)' }}>Aloha</div>
+        <h3 style={{ fontSize: '2rem', marginBottom: '1.5rem' }}>Contact Details</h3>
+        <div style={{ fontSize: '1.2rem', display: 'flex', flexDirection: 'column', gap: '1rem', color: 'var(--color-white)' }}>
+          <p><i className="fa-solid fa-location-dot" style={{ color: 'var(--color-green)', width: '30px', fontSize: '1.4rem' }}></i> Kahili, Honolulu, Hawaii</p>
+          <p><i className="fa-solid fa-mobile-screen" style={{ color: 'var(--color-green)', width: '30px', fontSize: '1.4rem' }}></i> +1 (808)970-7423</p>
+          <p><i className="fa-solid fa-envelope" style={{ color: 'var(--color-green)', width: '30px', fontSize: '1.4rem' }}></i> zenit.hase@gmail.com</p>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const App = () => {
+  return (
+    <div>
+      <Navigation />
+      <Hero />
+
+      <Services />
+      <Gallery />
+      <ApplicationForm />
+      
+      <section className="container split-layout" style={{ paddingTop: 0 }}>
+        <div></div> {/* Spacer */}
+        <PaymentSystem />
+      </section>
+
+      <Contact />
+
+      <footer>
+        <div className="container">
+          <p>&copy; {new Date().getFullYear()} Oahu Student Housing. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);
+    </script>
+</body>
+</html>
